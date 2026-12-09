@@ -1,4 +1,4 @@
-function createCard({ title, tag, description, link, linkLabel, image, stars, githubStarsLabel, language }) {
+function createCard({ title, tag, description, publishedAt, articleLanguage, link, linkLabel, image, stars, githubStarsLabel, language }) {
   const externalLinkIcon = '<span class="external-link-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>';
   const cardLink = link
     ? `<a href="${link}" target="_blank" rel="noreferrer">${linkLabel ?? 'Abrir'}${externalLinkIcon}</a>`
@@ -15,6 +15,25 @@ function createCard({ title, tag, description, link, linkLabel, image, stars, gi
         <span>${formattedStars}</span>
       </span>`
     : '';
+  const formattedPublishedAt = publishedAt
+    ? new Intl.DateTimeFormat(articleLanguage === 'en' ? 'en-US' : 'pt-BR', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+      }).format(new Date(`${publishedAt}T12:00:00Z`))
+    : '';
+  const publishedAtMarkup = formattedPublishedAt
+    ? `<time class="article-date" datetime="${publishedAt}">${articleLanguage === 'en' ? 'Published on' : 'Publicado em'} ${formattedPublishedAt}</time>`
+    : '';
+  const articleLanguageLabel = articleLanguage
+    ? articleLanguage === 'en'
+      ? 'English'
+      : 'Português'
+    : '';
+  const articleMeta = publishedAtMarkup && articleLanguageLabel
+    ? `${publishedAtMarkup}<span class="article-language">${articleLanguage === 'en' ? 'Language' : 'Idioma'}: ${articleLanguageLabel}</span>`
+    : publishedAtMarkup;
 
   const article = document.createElement('article');
   article.className = 'card';
@@ -24,6 +43,7 @@ function createCard({ title, tag, description, link, linkLabel, image, stars, gi
       ${githubStars}
     </div>
     <h3>${title}</h3>
+    ${articleMeta}
     <p>${description}</p>
     <div class="card-links">
       ${cardLink}
@@ -245,6 +265,8 @@ function buildCardData(item, language) {
     title: resolveLocalizedValue(item.title, language),
     tag: resolveLocalizedValue(item.tag, language),
     description: resolveLocalizedValue(item.description, language),
+    publishedAt: item.publishedAt,
+    articleLanguage: item.articleLanguage,
     link: item.link,
     linkLabel: resolveLocalizedValue(item.linkLabel, language),
     revealLabel: resolveLocalizedValue(item.revealLabel, language),
@@ -308,7 +330,14 @@ function renderLanguage(language) {
 
   projects.forEach((project) => projectGrid.appendChild(createCard(buildCardData(project, language))));
   shuffle(libraries).forEach((library) => librariesGrid.appendChild(createCard(buildCardData(library, language))));
-  articles.forEach((article) => articlesGrid.appendChild(createCard(buildCardData(article, language))));
+  [...articles]
+    .sort((first, second) => {
+      if (!first.publishedAt && !second.publishedAt) return 0;
+      if (!first.publishedAt) return 1;
+      if (!second.publishedAt) return -1;
+      return second.publishedAt.localeCompare(first.publishedAt);
+    })
+    .forEach((article) => articlesGrid.appendChild(createCard(buildCardData(article, language))));
   socials.forEach((social) =>
     socialGrid.appendChild(
       createSocialCard({
