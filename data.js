@@ -106,8 +106,8 @@ const siteData = {
         tag: { pt: 'Site', en: 'Site' },
         image: 'img/cargopro.png',
         description: {
-          pt: 'Gerenciamento de Transportadoras com emissão de CTe, MDFe, CIOT, Gerenciamentos de Custos, Seguros e Impostos.',
-          en: 'Managing carriers with issuing Electronic Transport and Electronic Manifest of Fiscal Documents, plus Cost Management, Insurance and Tax Assessment.',
+          pt: 'Gerenciamento de Transportadoras com emissão de Documentos Fiscais (CTe, MDFe, CIOT), Gerenciamentos de Custos, Financeiro, Integração bancária com OpenFinance, Seguros e Impostos.',
+          en: 'Carrier management with fiscal document issuance (CTe, MDFe, CIOT), cost and financial management, Open Finance bank integration, insurance, and tax management.',
         },
         linkLabel: { pt: 'Particular', en: 'Private' },
       },
@@ -116,8 +116,8 @@ const siteData = {
         tag: { pt: 'Site', en: 'Site' },
         image: 'img/robonfse.png',
         description: {
-          pt: 'Agente de IA que monitora todas as Notas de Serviço Emitidas e Recebidas dos seus clientes e as envia no e-mail ou integrada a API.',
-          en: 'AI agent that monitors all Service Invoices issued and received by your clients and sends them via email or integrated with an API.',
+          pt: 'Agente de IA que monitora todas as Notas de Serviço Emitidas e Recebidas dos seus clientes e as envia no e-mail, integrada a API e MCP.',
+          en: 'AI agent that monitors all Service Invoices issued and received by your clients and sends them via email, integrated with an API and MCP.',
         },
         link: 'https://www.robonfse.com.br',
         linkLabel: { pt: 'Abrir Site', en: 'Open Site' },
